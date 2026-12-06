@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyta - Consulta de Paciente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fundo estilizado com as curvas da marca -->
+    <div class="bg-shape-top"></div>
+    <div class="bg-shape-bottom"></div>
+
+    <div class="main-container">
+        <!-- Cabeçalho / Logótipo -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="img/Vyta Logo (1).png" alt="Logo Vyta" class="logo-original">
+            </div>
+            <h3 class="vyta">vyta</h3>
+            <p class="tagline">saúde que te acompanha</p>
+        </header>
+
+        <!-- Área Principal: Câmara + Painel Lateral -->
+        <div id="area-consulta" class="consulta-layout">
+            <!-- Câmara do Paciente -->
+            <section class="card-section camera-card">
+                <h2>Câmara do Paciente</h2>
+                <div class="camera-container">
+                    <video id="video-feed" autoplay playsinline></video>
+
+                    <div id="camera-placeholder" class="camera-placeholder-floating">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        <span>Câmara Desativada</span>
+                    </div>
+                </div>
+                <button type="button" id="btn-ativar-camera" class="btn-secundario">Ligar Câmara</button>
+            </section>
+
+            <!-- Painel Lateral com os Dados (começa oculto) -->
+            <aside id="painel-lateral" class="card-section painel-lateral painel-oculto">
+                <div class="painel-topo">
+                    <h2>Dados do Paciente</h2>
+                    <span id="badge-status" class="badge-status">LIBERADO</span>
+                </div>
+
+                <div class="info-lista">
+                    <div class="info-item">
+                        <span class="info-label">Nome</span>
+                        <span id="dado-nome" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">CPF</span>
+                        <span id="dado-cpf" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">ID do Paciente</span>
+                        <span id="dado-id" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Médico</span>
+                        <span id="dado-medico" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Convênio</span>
+                        <span id="dado-convenio" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Data e Horário</span>
+                        <span id="dado-datahora" class="info-valor">-</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <canvas id="canvas-captura" style="display: none;"></canvas>
+
+        <!-- Botão Principal Centralizado em baixo -->
+        <div class="btn-center-container">
+            <button type="button" id="btn-consultar" class="btn-consultar">Consultar Paciente</button>
+        </div>
+
+        <div id="resultado-validacao" class="mensagem-oculta"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
