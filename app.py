@@ -1,11 +1,8 @@
 """
-Servidor da demonstração Vyta.
-
 Recebe o quadro capturado pela câmera do navegador, compara com as fotos
-cadastradas na pasta img/ usando DeepFace e SÓ devolve os dados fictícios
+cadastradas na pasta img/ usando DeepFace e só devolve os dados fictícios
 se o rosto for de alguém cadastrado.
-
-Como rodar:
+Rodar:
     pip install -r requirements.txt
     python app.py
     abrir http://localhost:5000
@@ -22,11 +19,6 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
 
-# ---------------------------------------------------------------------------
-# "Banco de dados" da demonstração: foto cadastrada -> dados FICTÍCIOS.
-# Para cadastrar mais alguém: coloque a foto em img/ e adicione uma linha aqui.
-# Use fotos frontais, bem iluminadas e com um único rosto.
-# ---------------------------------------------------------------------------
 PACIENTES = [
     {
         "foto": "img/img5.jpg",
@@ -45,10 +37,10 @@ PACIENTES = [
         "convenio": "Bradesco Saúde",
     },
     {
-        "foto": "img/img6.jpg",     # <-- O arquivo novo que você colocou
-        "nome": "Matheus Siqueira",  # <-- Insira o nome real ou fictício
-        "cpf": "333.333.333-33",     # <-- Insira o CPF fictício
-        "id": "PAC-303",             # <-- ID do paciente
+        "foto": "img/img6.jpg",     
+        "nome": "Matheus Siqueira",  
+        "cpf": "333.333.333-33",    
+        "id": "PAC-303",             
         "medico": "Dr. Riquelme Macedo (CRM 00000)",
         "convenio": "Unimed Nacional",
     },
@@ -84,7 +76,7 @@ def reconhecer():
     dados = request.get_json(silent=True) or {}
     imagem_b64 = dados.get("imagem", "")
 
-    if "," in imagem_b64:  # remove o prefixo "data:image/jpeg;base64,"
+    if "," in imagem_b64:  
         imagem_b64 = imagem_b64.split(",", 1)[1]
 
     try:
@@ -92,13 +84,12 @@ def reconhecer():
     except Exception:
         return jsonify({"status": "erro", "mensagem": "Imagem inválida."}), 400
 
-    # DeepFace aceita caminho de arquivo, então salvamos o quadro temporariamente
     with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
         tmp.write(bytes_img)
         caminho_captura = tmp.name
 
     try:
-        melhor = None  # (distancia, paciente)
+        melhor = None  
 
         for paciente in PACIENTES:
             caminho_foto = os.path.join(BASE_DIR, paciente["foto"])
@@ -114,7 +105,6 @@ def reconhecer():
                     melhor = (resultado["distance"], paciente)
 
         if melhor is None:
-            # Ninguém cadastrado bateu: NENHUM dado é enviado ao navegador
             return jsonify({"status": "negado"})
 
         distancia, paciente = melhor
@@ -134,7 +124,6 @@ def reconhecer():
         )
 
     except ValueError:
-        # DeepFace levanta ValueError quando não encontra rosto no quadro
         return jsonify(
             {
                 "status": "sem_rosto",

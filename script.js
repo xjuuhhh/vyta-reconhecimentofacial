@@ -8,7 +8,7 @@ const canvasCaptura = document.getElementById('canvas-captura');
 
 let cameraAtiva = false;
 
-// 1. Ligar a webcam
+//Liga a webcam
 btnAtivarCamera.addEventListener('click', async () => {
     try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: true });
@@ -25,21 +25,20 @@ btnAtivarCamera.addEventListener('click', async () => {
     }
 });
 
-// 2. Consultar paciente: envia o quadro para o servidor, que faz o reconhecimento real
+//Consulta paciente (envia o quadro para o servidor e faz o reconhecimento real)
 btnConsultar.addEventListener('click', async () => {
     if (!cameraAtiva) {
         mostrarMensagem('Por favor, ligue a câmara antes de consultar o paciente.', 'erro');
         return;
     }
 
-    // Captura um quadro no canvas oculto
+    //Captura a img do paciente p analisar
     const ctx = canvasCaptura.getContext('2d');
     canvasCaptura.width = videoFeed.videoWidth || 640;
     canvasCaptura.height = videoFeed.videoHeight || 480;
     ctx.drawImage(videoFeed, 0, 0, canvasCaptura.width, canvasCaptura.height);
     const imagem = canvasCaptura.toDataURL('image/jpeg', 0.9);
 
-    // Esconde dados de uma consulta anterior e mostra "carregando"
     painelLateral.classList.add('painel-oculto');
     btnConsultar.disabled = true;
     btnConsultar.textContent = 'Analisando...';
@@ -65,7 +64,6 @@ btnConsultar.addEventListener('click', async () => {
             painelLateral.classList.remove('painel-oculto');
             mostrarMensagem(`Paciente <strong>${p.nome}</strong> identificado com sucesso!`, 'sucesso');
         } else if (resultado.status === 'negado') {
-            // Nenhum dado é exibido
             mostrarMensagem('Cadastro não encontrado. <strong>Acesso negado.</strong>', 'erro');
         } else {
             mostrarMensagem(resultado.mensagem || 'Não foi possível processar a imagem.', 'erro');

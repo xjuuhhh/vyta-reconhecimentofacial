@@ -7,12 +7,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Fundo estilizado com as curvas da marca -->
     <div class="bg-shape-top"></div>
     <div class="bg-shape-bottom"></div>
 
     <div class="main-container">
-        <!-- Cabeçalho / Logótipo -->
         <header class="header">
             <div class="logo-container">
                 <img src="img/Vyta Logo (1).png" alt="Logo Vyta" class="logo-original">
@@ -21,9 +19,7 @@
             <p class="tagline">saúde que te acompanha</p>
         </header>
 
-        <!-- Área Principal: Câmara + Painel Lateral -->
         <div id="area-consulta" class="consulta-layout">
-            <!-- Câmara do Paciente -->
             <section class="card-section camera-card">
                 <h2>Câmara do Paciente</h2>
                 <div class="camera-container">
@@ -40,7 +36,6 @@
                 <button type="button" id="btn-ativar-camera" class="btn-secundario">Ligar Câmara</button>
             </section>
 
-            <!-- Painel Lateral com os Dados (começa oculto) -->
             <aside id="painel-lateral" class="card-section painel-lateral painel-oculto">
                 <div class="painel-topo">
                     <h2>Dados do Paciente</h2>
@@ -78,7 +73,6 @@
 
         <canvas id="canvas-captura" style="display: none;"></canvas>
 
-        <!-- Botão Principal Centralizado em baixo -->
         <div class="btn-center-container">
             <button type="button" id="btn-consultar" class="btn-consultar">Consultar Paciente</button>
         </div>

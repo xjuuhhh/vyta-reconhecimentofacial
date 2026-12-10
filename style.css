@@ -1,4 +1,3 @@
-/* Configurações Globais */
 * {
     margin: 0;
     padding: 0;
@@ -22,7 +21,6 @@ body {
     line-height: 0.5;
 }
 
-/* Formas de fundo */
 .bg-shape-top {
     position: absolute;
     top: 0;
@@ -45,7 +43,6 @@ body {
     z-index: 0;
 }
 
-/* Contentor Principal */
 .main-container {
     position: relative;
     z-index: 1;
@@ -54,7 +51,6 @@ body {
     padding: 20px;
 }
 
-/* Cabeçalho */
 .header {
     text-align: center;
     margin-bottom: 25px;
@@ -79,7 +75,6 @@ body {
     color: #555;
 }
 
-/* Layout da Consulta (Câmara centralizada -> divide tela ao reconhecer) */
 .consulta-layout {
     display: flex;
     justify-content: center;
@@ -89,7 +84,6 @@ body {
     transition: all 0.3s ease;
 }
 
-/* Cartões Individuais */
 .card-section {
     background: #ffffff;
     padding: 25px;
@@ -107,7 +101,6 @@ body {
     padding-bottom: 6px;
 }
 
-/* Secção da Câmara */
 .camera-container {
     width: 100%;
     height: 300px;
@@ -146,7 +139,6 @@ body {
     z-index: 2;
 }
 
-/* Painel Lateral */
 .painel-oculto {
     display: none !important;
 }
@@ -201,7 +193,6 @@ body {
     text-align: right;
 }
 
-/* Botões */
 .btn-secundario {
     width: 100%;
     padding: 10px;
@@ -242,7 +233,6 @@ body {
     background-color: #f4511e;
 }
 
-/* Mensagens de feedback */
 .mensagem-oculta {
     display: none;
     margin: 15px auto 0;
@@ -267,7 +257,6 @@ body {
     border: 1px solid #ffcdd2;
 }
 
-/* Responsivo para telas pequenas */
 @media (max-width: 768px) {
     .consulta-layout {
         flex-direction: column;
